@@ -6,6 +6,8 @@ poke_info = requests.get(url)
 
 if poke_info.status_code == 200:
     poke_data = poke_info.json()
+    species_data = requests.get(poke_data["species"]["url"]).json() 
+    evo_data = requests.get(species_data["evolution_chain"]["url"]).json()
     print("Name:",poke_data["name"].title())
     print("Height: ",poke_data["height"])
     print("Weight: ",poke_data["weight"])
@@ -24,5 +26,16 @@ if poke_info.status_code == 200:
 
     print(f"Abilities: ",poke_data["abilities"] )
 
+
+    stages = []
+    node = evo_data["chain"]
+    while node:
+        stages.append(node["species"]["name"])
+        node = node["evolves_to"][0] if node["evolves_to"] else None
+
+    print(" -> ".join(stages))
+
 else:
     print("Error using while retirieving the data.")
+
+
