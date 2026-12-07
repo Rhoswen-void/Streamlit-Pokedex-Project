@@ -15,4 +15,9 @@ A sleek, interactive Pokédex web application built with Python, Streamlit, and 
 - **PokéAPI** (as the backend data source)
 
 
+## DEPLOYMENT
+- Deployed using **streamlit.io**
+- **Link** : https://app-pokedex-project-rhoswen.streamlit.app/
+
+
 
