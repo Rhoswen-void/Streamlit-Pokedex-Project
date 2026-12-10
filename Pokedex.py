@@ -48,7 +48,7 @@ elif form == ":rainbow[Mega Evolution Y]":
   url = f"https://pokeapi.co/api/v2/pokemon/{pokemon_name.lower()}-mega-y"
   response = requests.get(url)
   if response.status_code != 200:
-       st.error("Sorry the above pokemon does not have a Mega Evolution X")
+       st.error("Sorry the above pokemon does not have a Mega Evolution Y")
 
 elif form == ":red[Primal Form]":
   url = f"https://pokeapi.co/api/v2/pokemon/{pokemon_name.lower()}-primal"
